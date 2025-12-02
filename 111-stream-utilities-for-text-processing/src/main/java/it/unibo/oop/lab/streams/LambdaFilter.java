@@ -8,10 +8,8 @@ import java.awt.LayoutManager;
 import java.awt.Toolkit;
 import java.io.Serial;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.Objects;
 import java.util.function.Function;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 import javax.swing.BorderFactory;
@@ -21,7 +19,6 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
 
-import java.util.List;
 import java.util.Map;
 
 /**
