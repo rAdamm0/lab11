@@ -7,8 +7,12 @@ import java.awt.GridLayout;
 import java.awt.LayoutManager;
 import java.awt.Toolkit;
 import java.io.Serial;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.Objects;
 import java.util.function.Function;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -16,6 +20,9 @@ import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
+
+import java.util.List;
+import java.util.Map;
 
 /**
  * Modify this small program adding new filters.
@@ -41,8 +48,21 @@ public final class LambdaFilter extends JFrame {
         /**
          * Commands.
          */
-        IDENTITY("No modifications", Function.identity());
-
+        IDENTITY("No modifications", Function.identity()),
+        LOWERCASE("Lowecase", (a)->a.toLowerCase() ),
+        CHAR_NUM("Number of chars", (a)->Integer.toString(a.length())),
+        LINE_NUM("Number of lines",(a)->Long.toString(a.lines().count())),
+        SORTER("Alphabetical Order", (a)->Arrays.stream(a.split("[\\s,\n, ?]+"))
+                                            .filter(word-> !word.isEmpty())
+                                            .map(String::trim)
+                                            .sorted(String.CASE_INSENSITIVE_ORDER)
+                                            .collect(Collectors.joining(" "))),
+        WORD_CNT("Word Count", (a)->Arrays.stream(a.split("[\\s,\n,?]+"))
+                                        .filter(word-> !word.isEmpty())
+                                        .collect(Collectors.groupingBy(String::toLowerCase))
+                                        .entrySet().stream()
+                                        .collect(Collectors.toMap(
+                                            Map.Entry::getKey, entry->entry.getValue().size())).toString());
         private final String commandName;
         private final Function<String, String> fun;
 
